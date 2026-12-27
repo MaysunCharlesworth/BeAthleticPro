@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeAthletico | Combine Testing &amp; Recruiting Baselines</title>
+  <style>
+    :root {
+      --bg-black: #070a0c;
+      --bg-panel: #0e1418;
+      --bg-card: #121a20;
+      --teal: #14b8a6;
+      --teal-bright: #2dd4bf;
+      --teal-dim: rgba(20, 184, 166, 0.14);
+      --white: #f8fafc;
+      --muted: #cbd5e1;
+      --outline: rgba(255, 255, 255, 0.22);
+      --outline-strong: rgba(255, 255, 255, 0.45);
+      --radius-sm: 4px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --max-w: 1152px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-black);
+      color: var(--white);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--teal-bright);
+      outline-offset: 3px;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+    }
+
+    /* Announcement Banner */
+    .banner {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--outline);
+      padding: 0.85rem 0;
+    }
+
+    .banner-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .banner-tag {
+      color: var(--teal-bright);
+    }
+
+    .banner-title {
+      margin: 0.2rem 0 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* Header & Tabs */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 10, 12, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 4.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: none;
+      border: none;
+      padding: 0.25rem 0;
+      text-align: left;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid var(--white);
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.25), rgba(7, 10, 12, 0.95));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--teal-bright);
+      letter-spacing: -0.04em;
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-sub {
+      display: block;
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    .nav-tabs {
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    @media (min-width: 900px) {
+      .nav-tabs {
+        display: flex;
+      }
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: 0 0.85rem;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      color: var(--muted);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: var(--white);
+      border-color: var(--outline);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--white);
+      border-color: var(--white);
+      background: var(--teal-dim);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.6rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--outline-strong);
+      background: transparent;
+      color: var(--white);
+      font-weight: 600;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .btn:hover {
+      border-color: var(--teal-bright);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #04100e;
+    }
+
+    .btn-teal:hover {
+      background: var(--teal-bright);
+      border-color: var(--teal-bright);
+    }
+
+    .btn-pill {
+      border-radius: 999px;
+    }
+
+    .mobile-toggle {
+      min-height: 44px;
+      padding: 0 0.9rem;
+      border: 1px solid var(--outline-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel);
+    }
+
+    @media (min-width: 900px) {
+      .mobile-toggle {
+        display: none;
+      }
+    }
+
+    .mobile-menu {
+      border-top: 1px solid var(--outline);
+      background: var(--bg-panel);
+      padding: 0.75rem 1rem 1rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-menu {
+        display: none !important;
+      }
+    }
+
+    /* Main & Tab Panels */
+    main {
+      flex: 1;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Hero Carousel */
+    .hero {
+      position: relative;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--outline);
+      background:
+        radial-gradient(circle at 80% 30%, rgba(20, 184, 166, 0.24), transparent 55%),
+        linear-gradient(135deg, #070a0c 0%, #0d191d 55%, #070a0c 100%);
+    }
+
+    .hero-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 44rem;
+      padding: 4rem 0;
+    }
+
+    .hero h1 {
+      margin: 0.75rem 0 0;
+      font-size: clamp(2.1rem, 5vw, 3.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--teal-bright);
+    }
+
+    .hero p {
+      margin: 1.15rem 0 0;
+      max-width: 34rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .carousel-controls {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--outline-strong);
+      background: rgba(7, 10, 12, 0.75);
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--teal-bright);
+      color: var(--teal-bright);
+    }
+
+    .dots {
+      display: flex;
+      gap: 0.4rem;
+      margin-left: 0.35rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid var(--white);
+      background: transparent;
+      padding: 0;
+    }
+
+    .dot.active {
+      background: var(--teal-bright);
+      border-color: var(--teal-bright);
+    }
+
+    /* Highlight Strip */
+    .highlights {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 640px) {
+      .highlights-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .highlight-item {
+      padding: 1.15rem 1rem;
+      border-bottom: 1px solid var(--outline);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+    }
+
+    @media (min-width: 640px) {
+      .highlight-item {
+        border-bottom: none;
+        border-right: 1px solid var(--outline);
+        justify-content: center;
+      }
+      .highlight-item:last-child {
+        border-right: none;
+      }
+    }
+
+    .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--teal-bright);
+      flex-shrink: 0;
+    }
+
+    /* Sections & Cards */
+    section.pad {
+      padding: 3.5rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .section-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .section-head h2 {
+      margin: 0.35rem 0 0;
+      font-size: clamp(1.65rem, 3.5vw, 2.5rem);
+      line-height: 1.12;
+    }
+
+    .section-head p.lead {
+      margin: 0;
+      max-width: 24rem;
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--teal-bright);
+      transform: translateY(-2px);
+    }
+
+    .photo-slot {
+      aspect-ratio: 16 / 9;
+      background:
+        linear-gradient(135deg, rgba(20, 184, 166, 0.16), rgba(7, 10, 12, 0.9));
+      border-bottom: 1px solid var(--outline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .photo-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-slot-label {
+      position: relative;
+      z-index: 1;
+      color: var(--teal-bright);
+    }
+
+    .photo-slot-sub {
+      position: relative;
+      z-index: 1;
+      margin-top: 0.35rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .card-body {
+      padding: 1.35rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-kicker {
+      color: var(--teal-bright);
+    }
+
+    .card h3 {
+      margin: 0.45rem 0 0;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      margin: 0.6rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Dark Grid Feature Box */
+    .feature-box {
+      border: 1px solid var(--outline-strong);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(to right, rgba(45, 212, 191, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(45, 212, 191, 0.06) 1px, transparent 1px),
+        var(--bg-panel);
+      background-size: 28px 28px;
+      padding: 1.75rem;
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 900px) {
+      .feature-box {
+        padding: 2.5rem;
+        grid-template-columns: 0.9fr 1.1fr;
+      }
+    }
+
+    .pillars {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .pillars {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .pillar {
+      border-top: 1px solid var(--outline);
+      padding-top: 0.9rem;
+    }
+
+    .pillar h3 {
+      margin: 0;
+      color: var(--teal-bright);
+      font-size: 1.05rem;
+    }
+
+    .pillar p {
+      margin: 0.45rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Gallery Filters & Lightbox */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 0 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--outline);
+      background: var(--bg-panel);
+      color: var(--muted);
+    }
+
+    .filter-btn.active {
+      border-color: var(--white);
+      background: var(--teal);
+      color: #04100e;
+      font-weight: 700;
+    }
+
+    /* Reviews Section */
+    .review-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+    }
+
+    .review-quote {
+      margin: 0;
+      color: var(--white);
+      font-size: 0.98rem;
+    }
+
+    .review-meta {
+      margin-top: 0.9rem;
+      color: var(--teal-bright);
+    }
+
+    /* Portal / Auth / Spreadsheet */
+    .portal-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .portal-grid {
+        grid-template-columns: 360px 1fr;
+        align-items: start;
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+    }
+
+    .auth-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .field {
+      margin-bottom: 0.9rem;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--outline-strong);
+      background: var(--bg-black);
+      color: var(--white);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-md);
+      background: var(--bg-black);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 0.92rem;
+    }
+
+    th,
+    td {
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--outline);
+    }
+
+    th {
+      background: var(--bg-card);
+      color: var(--teal-bright);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .status-note {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--outline);
+      background: rgba(20, 184, 166, 0.08);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .price {
+      margin: 0.75rem 0 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--teal-bright);
+    }
+
+    .card-list {
+      margin: 0.85rem 0 1.25rem;
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .card-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--outline);
+      background: var(--bg-panel);
+      padding: 2.5rem 0;
+      margin-top: 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.3fr 0.7fr;
+      }
+    }
+
+    footer p {
+      margin: 0.4rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      max-width: 640px;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--outline-strong);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner" role="region" aria-label="Combine Announcement">
+    <div class="container banner-inner">
+      <div>
+        <span class="mono banner-tag">BeAthletico Update</span>
+        <p class="banner-title">Combine testing &amp; recruiting baseline sessions open for individual athletes and teams.</p>
+      </div>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <button type="button" class="btn btn-teal" data-goto-tab="packages">View Packages</button>
+        <button type="button" class="btn" data-goto-tab="portal">Player Sign In</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-bar">
+      <button type="button" class="brand" data-goto-tab="home" aria-label="BeAthletico Home">
+        <span class="brand-mark" aria-hidden="true">BA</span>
+        <span>
+          <span class="brand-name">BeAthletico</span>
+          <span class="brand-sub mono">Combine &amp; Recruiting Baseline</span>
+        </span>
+      </button>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Primary Navigation">
+        <button type="button" role="tab" id="tab-home" class="tab-btn mono" aria-selected="true" data-tab="home">Home</button>
+        <button type="button" role="tab" id="tab-packages" class="tab-btn mono" aria-selected="false" data-tab="packages">Packages</button>
+        <button type="button" role="tab" id="tab-gallery" class="tab-btn mono" aria-selected="false" data-tab="gallery">Gallery</button>
+        <button type="button" role="tab" id="tab-portal" class="tab-btn mono" aria-selected="false" data-tab="portal">Player Portal</button>
+        <button type="button" role="tab" id="tab-contact" class="tab-btn mono" aria-selected="false" data-tab="contact">Contact</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-pill mono" data-goto-tab="portal">Sign In</button>
+        <button type="button" class="mobile-toggle mono" id="mobileToggle" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <button type="button" class="tab-btn mono" data-tab="home" style="text-align:left;">Home</button>
+      <button type="button" class="tab-btn mono" data-tab="packages" style="text-align:left;">Packages</button>
+      <button type="button" class="tab-btn mono" data-tab="gallery" style="text-align:left;">Gallery</button>
+      <button type="button" class="tab-btn mono" data-tab="portal" style="text-align:left;">Player Portal</button>
+      <button type="button" class="tab-btn mono" data-tab="contact" style="text-align:left;">Contact</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME TAB -->
+    <div id="panel-home" class="tab-panel active" role="tabpanel" aria-labelledby="tab-home">
+      <section class="hero" aria-label="Featured Combine Slideshow">
+        <!-- Put a real image in images/hero-1.jpg or keep the styled background -->
+        <img src="images/hero-1.jpg" alt="" class="hero-bg-photo" onerror="this.style.display='none'" />
+        <div class="container hero-content">
+          <p class="mono" style="color:var(--teal-bright);">Science-Based Combine Testing · Recruiting Baselines</p>
+          <h1 id="heroTitle">Measurable athleticism. <span>Recruiting clarity.</span></h1>
+          <p id="heroDesc">Track your speed, power, and agility with objective combine testing so athletes and teams know where they stand and where to train next.</p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-teal" data-goto-tab="packages">Explore Combine Packages</button>
+            <button type="button" class="btn" data-goto-tab="portal">Access Player Sheet</button>
+          </div>
+
+          <div class="carousel-controls">
+            <button type="button" class="icon-btn" id="prevSlide" aria-label="Previous slide">←</button>
+            <button type="button" class="icon-btn" id="nextSlide" aria-label="Next slide">→</button>
+            <button type="button" class="btn" id="toggleAutoplay" style="min-height:36px;padding:0.25rem 0.75rem;font-size:0.8rem;">Pause</button>
+            <div class="dots" id="heroDots" aria-label="Slide indicators"></div>
+            <span class="mono" id="slideCounter" style="margin-left:0.4rem;color:var(--muted);">1 / 3</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="highlights" aria-label="Key Highlights">
+        <div class="container highlights-grid">
+          <div class="highlight-item"><span class="badge-dot" aria-hidden="true"></span><span>Objective Combine Benchmarks</span></div>
+          <div class="highlight-item"><span class="badge-dot" aria-hidden="true"></span><span>Individual &amp; Team Packages</span></div>
+          <div class="highlight-item"><span class="badge-dot" aria-hidden="true"></span><span>Player Spreadsheet Access</span></div>
+        </div>
+      </section>
+
+      <section class="pad">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="mono card-kicker">What We Test</p>
+              <h2>Built for athletes. Designed for results.</h2>
+            </div>
+            <p class="lead">Clear combine metrics organized so players and coaches can benchmark progress over time.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <div class="photo-slot">
+                <img src="images/sprint-test.jpg" alt="Athlete sprinting during combine testing" onerror="this.style.display='none'" />
+                <span class="mono photo-slot-label">Photo Slot: images/sprint-test.jpg</span>
+                <span class="photo-slot-sub">40-Yard Dash &amp; Acceleration</span>
+              </div>
+              <div class="card-body">
+                <span class="mono card-kicker">Linear Speed</span>
+                <h3>40-Yard &amp; Split Times</h3>
+                <p>Measure first-step burst, top-end speed, and deceleration control with consistent testing standards.</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="photo-slot">
+                <img src="images/vertical-jump.jpg" alt="Athlete performing vertical jump test" onerror="this.style.display='none'" />
+                <span class="mono photo-slot-label">Photo Slot: images/vertical-jump.jpg</span>
+                <span class="photo-slot-sub">Vertical &amp; Broad Jump</span>
+              </div>
+              <div class="card-body">
+                <span class="mono card-kicker">Explosive Power</span>
+                <h3>Jump &amp; Force Baselines</h3>
+                <p>Capture vertical leap and standing broad jump numbers to track lower-body power across seasons.</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="photo-slot">
+                <img src="images/agility-drill.jpg" alt="Athlete completing pro agility shuttle drill" onerror="this.style.display='none'" />
+                <span class="mono photo-slot-label">Photo Slot: images/agility-drill.jpg</span>
+                <span class="photo-slot-sub">Pro Agility &amp; Change of Direction</span>
+              </div>
+              <div class="card-body">
+                <span class="mono card-kicker">Multi-Directional</span>
+                <h3>5-10-5 Shuttle &amp; Agility</h3>
+                <p>Evaluate stop-start balance, hip turn speed, and game-ready footwork for recruiting profiles.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="pad" style="padding-top:0;">
+        <div class="container">
+          <div class="feature-box">
+            <div>
+              <p class="mono card-kicker">The BeAthletico Difference</p>
+              <h2 style="margin:0.5rem 0 0;font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.15;">Clear baselines for every stage of development.</h2>
+              <p style="margin:0.9rem 0 0;color:var(--muted);">Whether you are testing solo ahead of showcases or running a full squad evaluation, your numbers stay organized in one place.</p>
+              <div style="margin-top:1.35rem;display:flex;gap:0.65rem;flex-wrap:wrap;">
+                <button type="button" class="btn btn-teal" data-goto-tab="gallery">Browse Photo Gallery →</button>
+              </div>
+            </div>
+
+            <div class="pillars">
+              <div class="pillar">
+                <h3>Recruiting Readiness</h3>
+                <p>Turn raw workout effort into clear, repeatable combine metrics that help athletes understand their athletic profile.</p>
+              </div>
+              <div class="pillar">
+                <h3>Individual Bookings</h3>
+                <p>Book standalone combine sessions to establish a starting baseline or re-test after a training block.</p>
+              </div>
+              <div class="pillar">
+                <h3>Team Combine Packs</h3>
+                <p>Run structured testing days for clubs, travel squads, or high school teams with group package options.</p>
+              </div>
+              <div class="pillar">
+                <h3>Updated Player Sheets</h3>
+                <p>Each athlete can sign in to view their combine sheet as new session results are posted.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAYER REVIEWS NEAR BOTTOM OF FRONT PAGE -->
+      <section class="pad" aria-labelledby="reviewsHeading" style="padding-top:0;">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="mono card-kicker">Athlete &amp; Coach Feedback</p>
+              <h2 id="reviewsHeading">What Players Are Saying</h2>
+            </div>
+            <p class="lead">Baseline testing feedback from athletes preparing for showcases and recruiting.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="review-card">
+              <p class="review-quote">“Having real combine numbers instead of guessing my speed helped me focus my off-season sprint work and track real progress.”</p>
+              <p class="mono review-meta">Jordan M. · Class of 2027 · Varsity Athlete</p>
+            </article>
+
+            <article class="review-card">
+              <p class="review-quote">“We brought our squad in for a team combine day and got clean baseline benchmarks for every player before tournament season.”</p>
+              <p class="mono review-meta">Coach Taylor R. · Club Program</p>
+            </article>
+
+            <article class="review-card">
+              <p class="review-quote">“Checking my updated combine sheet after re-testing made it easy to see where my vertical and shuttle improved.”</p>
+              <p class="mono review-meta">Devon K. · Class of 2028 · Multi-Sport</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PACKAGES TAB -->
+    <div id="panel-packages" class="tab-panel" role="tabpanel" aria-labelledby="tab-packages">
+      <section class="pad">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="mono card-kicker">Combine Testing Packages</p>
+              <h2>Individual &amp; Team Options</h2>
+            </div>
+            <p class="lead">Choose a solo combine baseline or a full-team testing package.</p>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-body">
+                <span class="mono card-kicker">Individual Athlete</span>
+                <h3>Solo Combine Baseline</h3>
+                <p>Designed for an individual player looking for verified testing numbers and a personal recruiting baseline.</p>
+                <p class="price">Individual Package</p>
+                <ul class="card-list">
+                  <li>40-yard dash, vertical jump, broad jump &amp; pro agility</li>
+                  <li>Baseline summary added to athlete combine sheet</li>
+                  <li>Great for pre-camp or off-season progress checks</li>
+                </ul>
+                <button type="button" class="btn btn-teal select-pkg" data-pkg="Individual Combine Package" style="margin-top:auto;">Select Individual Package</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-body">
+                <span class="mono card-kicker">Teams &amp; Squads</span>
+                <h3>Team Combine Package</h3>
+                <p>Built for coaches, clubs, and training groups testing multiple athletes together in a single session.</p>
+                <p class="price">Team Package</p>
+                <ul class="card-list">
+                  <li>Group combine testing station rotation for rosters</li>
+                  <li>Side-by-side squad benchmark comparison</li>
+                  <li>Individual combine sheet entries for each athlete</li>
+                </ul>
+                <button type="button" class="btn btn-teal select-pkg" data-pkg="Team Combine Package" style="margin-top:auto;">Select Team Package</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="panel" id="pkgSummary" style="margin-top:1.5rem;">
+            <p class="mono card-kicker">Package Selection Preview</p>
+            <p id="pkgSelectedText" style="margin:0.4rem 0 0;color:var(--muted);">No package selected yet. Pick Individual or Team above to preview a booking request.</p>
+            <div class="status-note">
+              <strong>Setup Note:</strong> Live online payments require a payment processor and server/backend setup. Have a parent, guardian, teacher, or mentor help configure any checkout or billing tools.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- GALLERY TAB -->
+    <div id="panel-gallery" class="tab-panel" role="tabpanel" aria-labelledby="tab-gallery">
+      <section class="pad">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="mono card-kicker">Photo Gallery</p>
+              <h2>Combine &amp; Training Moments</h2>
+            </div>
+            <p class="lead">Drop your photos into an <code>images/</code> folder next to this HTML file to display them automatically.</p>
+          </div>
+
+          <div class="filter-row" role="group" aria-label="Filter gallery photos">
+            <button type="button" class="filter-btn active mono" data-filter="all">All Photos</button>
+            <button type="button" class="filter-btn mono" data-filter="combine">Combine Testing</button>
+            <button type="button" class="filter-btn mono" data-filter="training">Performance</button>
+            <button type="button" class="filter-btn mono" data-filter="team">Team Days</button>
+          </div>
+
+          <div class="grid-3" id="galleryGrid">
+            <article class="card gallery-item" data-category="combine">
+              <div class="photo-slot">
+                <img src="images/gallery-1.jpg" alt="Combine sprint start line" onerror="this.style.display='none'" />
+                <span class="mono photo-slot-label">images/gallery-1.jpg</span>
+                <span class="photo-slot-sub">Sprint &amp; speed testing</span>
+              </div>
+              <div class="card-body">
+                <span class="mono card-kicker">Combine Testing</span>
+                <h3>Timed Sprint Line</h3>
+                <p>Click to inspect photo slot notes and caption details.</p>
+                <button type="button" class="btn open-lightbox" data-title="Timed Sprint Line" data-file="images/gallery-1.jpg" data-cap="Combine sprint and acceleration testing." style="margin-top:0.85rem;">Preview Slot</button>
+              </div>
+            </article>
+
+            <article class="card gallery-item" data-category="training">
+              <div class="photo-slot">
+                <img src="images/gallery-2.jpg" alt="Explosive jump and power testing" onerror="this.style.display='none'" />
+                <span class="mono photo-slot-label">images/gallery-2.jpg</span>
+                <span class="photo-slot-sub">Vertical &amp; power station</span>
+              </div>
+              <div class="card-body">
+                <span class="mono card-kicker">Performance</span>
+                <h3>Explosive Jump Benchmark</h3>
+                <p>Click to inspect photo slot notes and caption details.</p>
+                <button type="button" class="btn open-lightbox" data-title="Explosive Jump Benchmark" data-file="images/gallery-2.jpg" data-cap="Lower-body vertical and broad jump baseline." style="margin-top:0.85rem;">Preview Slot</button>
+              </div>
+            </article>
+
+            <article class="card gallery-item" data-category="team">
+              <div class="photo-slot">
+                <img src="images/gallery-3.jpg" alt="Team combine group session" onerror="this.style.display='none'" />
+                <span class="mono photo-slot-label">images/gallery-3.jpg</span>
+                <span class="photo-slot-sub">Squad testing session</span>
+              </div>
+              <div class="card-body">
+                <span class="mono card-kicker">Team Days</span>
+                <h3>Team Combine Session</h3>
+                <p>Click to inspect photo slot notes and caption details.</p>
+                <button type="button" class="btn open-lightbox" data-title="Team Combine Session" data-file="images/gallery-3.jpg" data-cap="Full squad rotating through combine stations." style="margin-top:0.85rem;">Preview Slot</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PLAYER PORTAL TAB -->
+    <div id="panel-portal" class="tab-panel" role="tabpanel" aria-labelledby="tab-portal">
+      <section class="pad">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="mono card-kicker">Player Login &amp; Combine Sheet</p>
+              <h2>Athlete Portal</h2>
+            </div>
+            <p class="lead">Sign in or create a demo athlete profile to filter and preview updated combine metrics.</p>
+          </div>
+
+          <div class="portal-grid">
+            <div class="panel">
+              <div class="auth-switch" role="group" aria-label="Sign In or Create Account">
+                <button type="button" class="btn btn-teal" id="modeSignIn">Sign In</button>
+                <button type="button" class="btn" id="modeCreate">Create Login</button>
+              </div>
+
+              <form id="authForm">
+                <div class="field" id="nameField" style="display:none;">
+                  <label for="athleteName">Athlete Full Name</label>
+                  <input id="athleteName" type="text" placeholder="e.g., Alex Rivera" />
+                </div>
+
+                <div class="field">
+                  <label for="athleteEmail">Athlete Username or Email</label>
+                  <input id="athleteEmail" type="text" placeholder="alex.rivera@example.com" required />
+                </div>
+
+                <div class="field">
+                  <label for="athletePass">Password</label>
+                  <input id="athletePass" type="password" placeholder="••••••••" required />
+                </div>
+
+                <button type="submit" class="btn btn-teal" id="authSubmit" style="width:100%;">Sign In to Combine Sheet</button>
+              </form>
+
+              <p id="authStatus" class="mono" style="margin-top:0.9rem;color:var(--teal-bright);">Status: Demo Mode (Not signed in)</p>
+
+              <div class="status-note">
+                <strong>Privacy &amp; Backend Note:</strong> Avoid entering real passwords or personal details in browser demos. Real logins and live spreadsheet syncing require a secure backend/database and a parent, guardian, teacher, or mentor to help set it up.
+              </div>
+            </div>
+
+            <div class="panel">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:1rem;">
+                <div>
+                  <span class="mono card-kicker">Updated Combine Spreadsheet</span>
+                  <h3 id="sheetTitle" style="margin:0.25rem 0 0;">Athlete Combine Baseline Sheet</h3>
+                </div>
+                <div style="min-width:210px;">
+                  <label for="playerFilter" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Filter by athlete</label>
+                  <select id="playerFilter" style="width:100%;min-height:44px;padding:0.45rem 0.7rem;border-radius:var(--radius-sm);border:1px solid var(--outline-strong);background:var(--bg-black);">
+                    <option value="ALL">All Sample Athletes</option>
+                    <option value="Jordan M.">Jordan M.</option>
+                    <option value="Devon K.">Devon K.</option>
+                    <option value="Casey L.">Casey L.</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Athlete</th>
+                      <th>Date</th>
+                      <th>40-Yd Dash</th>
+                      <th>Vertical</th>
+                      <th>Broad Jump</th>
+                      <th>5-10-5 Shuttle</th>
+                      <th>Baseline Note</th>
+                    </tr>
+                  </thead>
+                  <tbody id="combineTableBody">
+                    <tr>
+                      <td>Jordan M.</td>
+                      <td>2026-11-14</td>
+                      <td>4.68s</td>
+                      <td>32.5 in</td>
+                      <td>9' 6"</td>
+                      <td>4.22s</td>
+                      <td>Strong first-10 start</td>
+                    </tr>
+                    <tr>
+                      <td>Devon K.</td>
+                      <td>2026-11-21</td>
+                      <td>4.81s</td>
+                      <td>29.0 in</td>
+                      <td>8' 11"</td>
+                      <td>4.31s</td>
+                      <td>Solid lateral balance</td>
+                    </tr>
+                    <tr>
+                      <td>Casey L.</td>
+                      <td>2026-12-05</td>
+                      <td>4.62s</td>
+                      <td>34.0 in</td>
+                      <td>9' 10"</td>
+                      <td>4.15s</td>
+                      <td>Top power baseline</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CONTACT TAB -->
+    <div id="panel-contact" class="tab-panel" role="tabpanel" aria-labelledby="tab-contact">
+      <section class="pad">
+        <div class="container">
+          <div class="panel" style="max-width:640px;">
+            <span class="mono card-kicker">Contact &amp; Inquiries</span>
+            <h2 style="margin:0.4rem 0 0;">Ask About Combine Testing</h2>
+            <p style="color:var(--muted);">Reach out for individual testing dates, team combine pricing, or recruiting baseline questions.</p>
+
+            <form id="contactForm" style="margin-top:1.1rem;">
+              <div class="field">
+                <label for="inqName">Name or Team</label>
+                <input id="inqName" type="text" placeholder="Your name or team name" required />
+              </div>
+              <div class="field">
+                <label for="inqType">Inquiry Type</label>
+                <select id="inqType">
+                  <option value="Individual Combine">Individual Combine Testing</option>
+                  <option value="Team Package">Team Combine Package</option>
+                  <option value="Combine Sheet">Player Combine Spreadsheet</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="inqMessage">Message</label>
+                <input id="inqMessage" type="text" placeholder="Share preferred dates, sport, or questions" required />
+              </div>
+              <button type="submit" class="btn btn-teal">Send Demo Inquiry</button>
+            </form>
+            <p id="contactConfirm" class="mono" style="margin-top:0.85rem;color:var(--teal-bright);"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <p class="mono" style="color:var(--teal-bright);">BeAthletico</p>
+        <p>Combine testing and recruiting baselines for individual athletes and teams.</p>
+        <p class="mono" style="margin-top:0.9rem;">Do not share personal contact info or real passwords in public forms.</p>
+      </div>
+      <div>
+        <p class="mono" style="color:var(--white);">Quick Navigation</p>
+        <p><button type="button" class="tab-btn mono" data-tab="packages" style="padding:0;min-height:36px;">Packages</button> · <button type="button" class="tab-btn mono" data-tab="gallery" style="padding:0;min-height:36px;">Gallery</button> · <button type="button" class="tab-btn mono" data-tab="portal" style="padding:0;min-height:36px;">Player Portal</button></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="modal-box">
+      <p class="mono card-kicker" id="lbFile"></p>
+      <h3 id="lbTitle" style="margin:0.35rem 0 0;font-size:1.3rem;"></h3>
+      <p id="lbCap" style="margin:0.6rem 0 1.25rem;color:var(--muted);"></p>
+      <button type="button" class="btn" id="closeLightbox">Close Preview</button>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching
+    const tabButtons = document.querySelectorAll("[data-tab]");
+    const gotoButtons = document.querySelectorAll("[data-goto-tab]");
+    const panels = document.querySelectorAll(".tab-panel");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileToggle = document.getElementById("mobileToggle");
+
+    function activateTab(tabName) {
+      panels.forEach((p) => p.classList.toggle("active", p.id === "panel-" + tabName));
+      document.querySelectorAll('[role="tab"]').forEach((t) => {
+        t.setAttribute("aria-selected", String(t.dataset.tab === tabName));
+      });
+      mobileMenu.classList.remove("open");
+      mobileToggle.setAttribute("aria-expanded", "false");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    tabButtons.forEach((btn) => btn.addEventListener("click", () => activateTab(btn.dataset.tab)));
+    gotoButtons.forEach((btn) => btn.addEventListener("click", () => activateTab(btn.dataset.gotoTab)));
+
+    mobileToggle.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("open");
+      mobileToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // Hero slideshow
+    const slides = [
+      {
+        title: 'Measurable athleticism. <span>Recruiting clarity.</span>',
+        desc: "Track your speed, power, and agility with objective combine testing so athletes and teams know where they stand and where to train next."
+      },
+      {
+        title: 'Individual baselines. <span>Team combine days.</span>',
+        desc: "Book solo combine sessions to benchmark your own progress or bring an entire team in for structured testing."
+      },
+      {
+        title: 'Your combine sheet. <span>Updated over time.</span>',
+        desc: "Compare 40-yard dash, vertical jump, broad jump, and shuttle numbers across every testing session."
+      }
+    ];
+
+    let slideIdx = 0;
+    let autoplayTimer = null;
+    let autoplayOn = true;
+
+    const heroTitle = document.getElementById("heroTitle");
+    const heroDesc = document.getElementById("heroDesc");
+    const slideCounter = document.getElementById("slideCounter");
+    const dotsWrap = document.getElementById("heroDots");
+    const autoplayBtn = document.getElementById("toggleAutoplay");
+
+    function renderSlide() {
+      const s = slides[slideIdx];
+      heroTitle.innerHTML = s.title;
+      heroDesc.textContent = s.desc;
+      slideCounter.textContent = `${slideIdx + 1} / ${slides.length}`;
+      dotsWrap.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i === slideIdx));
+    }
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "dot" + (i === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
+      dot.addEventListener("click", () => {
+        slideIdx = i;
+        renderSlide();
+      });
+      dotsWrap.appendChild(dot);
+    });
+
+    document.getElementById("prevSlide").addEventListener("click", () => {
+      slideIdx = (slideIdx - 1 + slides.length) % slides.length;
+      renderSlide();
+    });
+
+    document.getElementById("nextSlide").addEventListener("click", () => {
+      slideIdx = (slideIdx + 1) % slides.length;
+      renderSlide();
+    });
+
+    function startAutoplay() {
+      stopAutoplay();
+      autoplayTimer = setInterval(() => {
+        slideIdx = (slideIdx + 1) % slides.length;
+        renderSlide();
+      }, 5000);
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) clearInterval(autoplayTimer);
+    }
+
+    autoplayBtn.addEventListener("click", () => {
+      autoplayOn = !autoplayOn;
+      if (autoplayOn) {
+        startAutoplay();
+        autoplayBtn.textContent = "Pause";
+      } else {
+        stopAutoplay();
+        autoplayBtn.textContent = "Play";
+      }
+    });
+
+    startAutoplay();
+
+    // Package selection preview
+    const pkgText = document.getElementById("pkgSelectedText");
+    document.querySelectorAll(".select-pkg").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pkgText.textContent = `Selected: ${btn.dataset.pkg}. Use the Contact tab to request dates or details.`;
+      });
+    });
+
+    // Gallery filtering & lightbox
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const galleryItems = document.querySelectorAll(".gallery-item");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        galleryItems.forEach((item) => {
+          item.style.display = (filter === "all" || item.dataset.category === filter) ? "" : "none";
+        });
+      });
+    });
+
+    const lightbox = document.getElementById("lightboxModal");
+    document.querySelectorAll(".open-lightbox").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("lbFile").textContent = btn.dataset.file;
+        document.getElementById("lbTitle").textContent = btn.dataset.title;
+        document.getElementById("lbCap").textContent = btn.dataset.cap;
+        lightbox.classList.add("open");
+      });
+    });
+
+    document.getElementById("closeLightbox").addEventListener("click", () => {
+      lightbox.classList.remove("open");
+    });
+
+    // Player Portal Auth & Spreadsheet Filter
+    const modeSignIn = document.getElementById("modeSignIn");
+    const modeCreate = document.getElementById("modeCreate");
+    const nameField = document.getElementById("nameField");
+    const authSubmit = document.getElementById("authSubmit");
+    const authForm = document.getElementById("authForm");
+    const authStatus = document.getElementById("authStatus");
+    const sheetTitle = document.getElementById("sheetTitle");
+    const playerFilter = document.getElementById("playerFilter");
+    const tableRows = document.querySelectorAll("#combineTableBody tr");
+
+    modeSignIn.addEventListener("click", () => {
+      modeSignIn.classList.add("btn-teal");
+      modeCreate.classList.remove("btn-teal");
+      nameField.style.display = "none";
+      authSubmit.textContent = "Sign In to Combine Sheet";
+    });
+
+    modeCreate.addEventListener("click", () => {
+      modeCreate.classList.add("btn-teal");
+      modeSignIn.classList.remove("btn-teal");
+      nameField.style.display = "block";
+      authSubmit.textContent = "Create Athlete Login";
+    });
+
+    authForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("athleteName").value.trim();
+      const userInput = document.getElementById("athleteEmail").value.trim();
+      const label = nameInput || userInput || "Athlete";
+      authStatus.textContent = `Status: Preview session active for ${label}`;
+      sheetTitle.textContent = `${label} — Combine Baseline Sheet`;
+    });
+
+    playerFilter.addEventListener("change", () => {
+      const val = playerFilter.value;
+      tableRows.forEach((row) => {
+        const athleteName = row.cells[0].textContent.trim();
+        row.style.display = (val === "ALL" || athleteName === val) ? "" : "none";
+      });
+    });
+
+    // Contact form preview
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("inqName").value.trim();
+      const type = document.getElementById("inqType").value;
+      document.getElementById("contactConfirm").textContent =
+        `Demo inquiry noted for ${name} (${type}). Connect a form backend or email handler to receive messages.`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
